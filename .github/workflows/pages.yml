@@ -1,5 +1,4 @@
-# Pages source was switched to GitHub Actions in repository settings.
-name: Deploy Doce Uvas to GitHub Pages
+name: Deploy standalone Doce Uvas website
 
 on:
   push:
@@ -21,11 +20,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Fetch the complete public wish page
+        run: |
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://doce-uvas-wishes.zippyclout16.chatgpt.site/" \
+            --output index.html
+          test -s index.html
+          grep -q "Doce Uvas" index.html
+          grep -q "wishDialog" index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site
+      - name: Upload standalone site
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
