@@ -1,3 +1,4 @@
+# Pages source was switched to GitHub Actions in repository settings.
 name: Deploy Doce Uvas to GitHub Pages
 
 on:
